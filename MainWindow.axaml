@@ -1,0 +1,472 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="zonaFresnelC.MainWindow"
+        Title="Zona Fresnel - López Maximiliano"
+        Width="1400" Height="850"
+        MinWidth="1200" MinHeight="700"
+        Background="#1E1E1E">
+    
+    <DockPanel LastChildFill="True">
+        <!-- Título -->
+        <StackPanel DockPanel.Dock="Top" Margin="10,10,10,5">
+            <TextBlock Text="📡 Zona Fresnel - Lopez Maximiliano" 
+                       FontSize="22" FontWeight="Bold" 
+                       Foreground="White" 
+                       HorizontalAlignment="Center"/>
+            <TextBlock Text="Analizador de Enlaces - Zona de Fresnel" 
+                       FontSize="11" 
+                       Foreground="#888888" 
+                       HorizontalAlignment="Center"
+                       Margin="0,2,0,8"/>
+        </StackPanel>
+
+        <!-- Panel principal -->
+        <Grid DockPanel.Dock="Top" Margin="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="320"/>
+                <ColumnDefinition Width="360"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Panel Controles -->
+            <Border Grid.Column="0" 
+                    Background="#2D2D2D" 
+                    CornerRadius="8"
+                    Padding="10">
+                <ScrollViewer>
+                    <StackPanel>
+                        <TextBlock Text="⚙️ CONFIGURACIÓN DEL ENLACE" 
+                                   FontSize="14" FontWeight="Bold" 
+                                   Foreground="#4FC3F7"
+                                   Margin="0,0,0,12"/>
+                        
+                        <!-- Antena A -->
+                        <Border Background="#3D3D3D" 
+                                CornerRadius="6" 
+                                Padding="8"
+                                Margin="0,5,0,5">
+                            <StackPanel>
+                                <TextBlock Text="🏗️ ANTENA A" 
+                                           FontSize="12" FontWeight="Bold" 
+                                           Foreground="#4CAF50"
+                                           Margin="0,0,0,3"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="60"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="txtAlturaA" Text="30" 
+                                             Watermark="Altura de la antena A"
+                                             Margin="0,0,5,0"/>
+                                    <TextBlock Grid.Column="1" 
+                                               Text="metros" 
+                                               Foreground="#888888"
+                                               FontSize="10"
+                                               VerticalAlignment="Center"
+                                               Margin="5,0,0,0"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                        
+                        <!-- Antena B -->
+                        <Border Background="#3D3D3D" 
+                                CornerRadius="6" 
+                                Padding="8"
+                                Margin="0,5,0,5">
+                            <StackPanel>
+                                <TextBlock Text="🏗️ ANTENA B" 
+                                           FontSize="12" FontWeight="Bold" 
+                                           Foreground="#4CAF50"
+                                           Margin="0,0,0,3"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="60"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="txtAlturaB" Text="30" 
+                                             Watermark="Altura de la antena B"
+                                             Margin="0,0,5,0"/>
+                                    <TextBlock Grid.Column="1" 
+                                               Text="metros" 
+                                               Foreground="#888888"
+                                               FontSize="10"
+                                               VerticalAlignment="Center"
+                                               Margin="5,0,0,0"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Separador -->
+                        <Rectangle Height="1" Fill="#444444" Margin="0,10,0,10"/>
+
+                        <!-- Parámetros del Enlace -->
+                        <TextBlock Text="📡 PARÁMETROS DEL ENLACE" 
+                                   FontSize="12" FontWeight="Bold" 
+                                   Foreground="#FFC107"
+                                   Margin="0,0,0,8"/>
+                        
+                        <Border Background="#3D3D3D" 
+                                CornerRadius="6" 
+                                Padding="8"
+                                Margin="0,5,0,5">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="60"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="txtDistanciaTotal" Text="10" 
+                                             Watermark="Distancia total del enlace"
+                                             Margin="0,0,5,0"/>
+                                    <TextBlock Grid.Column="1" 
+                                               Text="km" 
+                                               Foreground="#888888"
+                                               FontSize="10"
+                                               VerticalAlignment="Center"
+                                               Margin="5,0,0,0"/>
+                                </Grid>
+                                <TextBlock Text="Distancia entre antenas" 
+                                           FontSize="9" 
+                                           Foreground="#666666"
+                                           Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        
+                        <Border Background="#3D3D3D" 
+                                CornerRadius="6" 
+                                Padding="8"
+                                Margin="0,5,0,5">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="60"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="txtFrecuencia" Text="2400" 
+                                             Watermark="Frecuencia de operación"
+                                             Margin="0,0,5,0"/>
+                                    <TextBlock Grid.Column="1" 
+                                               Text="MHz" 
+                                               Foreground="#888888"
+                                               FontSize="10"
+                                               VerticalAlignment="Center"
+                                               Margin="5,0,0,0"/>
+                                </Grid>
+                                <TextBlock Text="Frecuencia portadora" 
+                                           FontSize="9" 
+                                           Foreground="#666666"
+                                           Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Separador -->
+                        <Rectangle Height="1" Fill="#444444" Margin="0,10,0,10"/>
+
+                        <!-- Obstáculo -->
+                        <TextBlock Text="⛰️ OBSTÁCULO" 
+                                   FontSize="12" FontWeight="Bold" 
+                                   Foreground="#F44336"
+                                   Margin="0,0,0,8"/>
+                        
+                        <Border Background="#3D3D3D" 
+                                CornerRadius="6" 
+                                Padding="8"
+                                Margin="0,5,0,5">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="60"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="txtDistObstaculo" Text="5" 
+                                             Watermark="Distancia desde antena A"
+                                             Margin="0,0,5,0"/>
+                                    <TextBlock Grid.Column="1" 
+                                               Text="km" 
+                                               Foreground="#888888"
+                                               FontSize="10"
+                                               VerticalAlignment="Center"
+                                               Margin="5,0,0,0"/>
+                                </Grid>
+                                <TextBlock Text="Posición del obstáculo" 
+                                           FontSize="9" 
+                                           Foreground="#666666"
+                                           Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        
+                        <Border Background="#3D3D3D" 
+                                CornerRadius="6" 
+                                Padding="8"
+                                Margin="0,5,0,5">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="60"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="txtAltObstaculo" Text="15" 
+                                             Watermark="Altura del obstáculo"
+                                             Margin="0,0,5,0"/>
+                                    <TextBlock Grid.Column="1" 
+                                               Text="metros" 
+                                               Foreground="#888888"
+                                               FontSize="10"
+                                               VerticalAlignment="Center"
+                                               Margin="5,0,0,0"/>
+                                </Grid>
+                                <TextBlock Text="Altura del punto obstructivo" 
+                                           FontSize="9" 
+                                           Foreground="#666666"
+                                           Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Separador -->
+                        <Rectangle Height="1" Fill="#444444" Margin="0,10,0,10"/>
+
+                        <!-- Opciones -->
+                        <TextBlock Text="🔧 OPCIONES AVANZADAS" 
+                                   FontSize="12" FontWeight="Bold" 
+                                   Foreground="#9C27B0"
+                                   Margin="0,0,0,8"/>
+                        
+                        <Border Background="#3D3D3D" 
+                                CornerRadius="6" 
+                                Padding="8"
+                                Margin="0,5,0,5">
+                            <StackPanel>
+                                <CheckBox x:Name="chkMostrar60" 
+                                          Content="Mostrar zona al 60% (recomendado)"
+                                          IsChecked="True"
+                                          Foreground="White"
+                                          FontSize="11"
+                                          Margin="0,3,0,5"/>
+                                <TextBlock Text="El 60% es el estándar para enlaces confiables" 
+                                           FontSize="9" 
+                                           Foreground="#666666"
+                                           Margin="20,0,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Botón Calcular -->
+                        <Button x:Name="btnCalcular" 
+                                Content="🔄 CALCULAR ENLACE"
+                                Height="45"
+                                FontSize="14" FontWeight="Bold"
+                                Background="#2196F3"
+                                Foreground="White"
+                                CornerRadius="6"
+                                Margin="0,15,0,10"/>
+
+                        <TextBlock Text="© 2026 - Maximiliano Lopez" 
+                                   FontSize="9"
+                                   Foreground="#666666"
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <!-- Panel Resultados -->
+            <Border Grid.Column="1" 
+                    Background="#2D2D2D" 
+                    CornerRadius="8"
+                    Padding="10"
+                    Margin="8,0,0,0">
+                <ScrollViewer>
+                    <StackPanel>
+                        <TextBlock Text="📊 RESULTADOS DEL ANÁLISIS" 
+                                   FontSize="13" FontWeight="Bold" 
+                                   Foreground="#4FC3F7"
+                                   Margin="0,0,0,12"/>
+
+                        <!-- Estado -->
+                        <Border Background="#3D3D3D" 
+                                CornerRadius="6" 
+                                Padding="10"
+                                Margin="0,0,0,10">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock x:Name="lblIndicador" Text="●" 
+                                           FontSize="28" 
+                                           Foreground="#888888"
+                                           VerticalAlignment="Center"/>
+                                <TextBlock x:Name="lblEstado" Text="⚡ ESPERANDO DATOS" 
+                                           FontSize="16" FontWeight="Bold" 
+                                           Foreground="White"
+                                           Margin="10,0,0,0"
+                                           VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Rectangle Height="1" Fill="#444444" Margin="0,0,0,10"/>
+
+                        <!-- Obstrucción -->
+                        <TextBlock Text="📈 OBSTRUCCIÓN DE LA ZONA" 
+                                   FontSize="11" FontWeight="Bold" 
+                                   Foreground="White"
+                                   Margin="0,0,0,5"/>
+                        
+                        <Border Background="#3D3D3D" 
+                                CornerRadius="6" 
+                                Padding="8"
+                                Margin="0,5,0,10">
+                            <StackPanel>
+                                <ProgressBar x:Name="progressBar" 
+                                             Height="18" 
+                                             Value="0"
+                                             Minimum="0"
+                                             Maximum="100"
+                                             Foreground="#4CAF50"
+                                             Margin="0,5,0,8"/>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock x:Name="lblLibre" Text="✅ Zona libre: --" 
+                                               Foreground="White" FontSize="11"
+                                               Grid.Column="0"/>
+                                    <TextBlock x:Name="lblObstruido" Text="❌ Zona obstruida: --" 
+                                               Foreground="White" FontSize="11"
+                                               Grid.Column="1"
+                                               HorizontalAlignment="Right"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Parámetros -->
+                        <TextBlock Text="📐 PARÁMETROS CALCULADOS" 
+                                   FontSize="11" FontWeight="Bold" 
+                                   Foreground="White"
+                                   Margin="0,5,0,5"/>
+                        
+                        <Border Background="#3D3D3D" 
+                                CornerRadius="6" 
+                                Padding="8"
+                                Margin="0,5,0,10">
+                            <StackPanel>
+                                <Grid Margin="0,2,0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="80"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock x:Name="lblRadio100" Text="📡 Radio Fresnel (100%): --" 
+                                               Foreground="White" FontSize="11"
+                                               Grid.Column="0"/>
+                                    <TextBlock Grid.Column="1" 
+                                               Text="metros" 
+                                               Foreground="#666666"
+                                               FontSize="9"
+                                               HorizontalAlignment="Right"/>
+                                </Grid>
+                                <Grid Margin="0,2,0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="80"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock x:Name="lblRadio60" Text="🎯 Radio Fresnel (60%): --" 
+                                               Foreground="White" FontSize="11"
+                                               Grid.Column="0"/>
+                                    <TextBlock Grid.Column="1" 
+                                               Text="metros" 
+                                               Foreground="#666666"
+                                               FontSize="9"
+                                               HorizontalAlignment="Right"/>
+                                </Grid>
+                                <Grid Margin="0,2,0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="80"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock x:Name="lblLineaVista" Text="📏 Altura línea vista: --" 
+                                               Foreground="White" FontSize="11"
+                                               Grid.Column="0"/>
+                                    <TextBlock Grid.Column="1" 
+                                               Text="metros" 
+                                               Foreground="#666666"
+                                               FontSize="9"
+                                               HorizontalAlignment="Right"/>
+                                </Grid>
+                                <Grid Margin="0,2,0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="80"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock x:Name="lblEspacioLibre" Text="🔄 Espacio libre: --" 
+                                               Foreground="White" FontSize="11"
+                                               Grid.Column="0"/>
+                                    <TextBlock Grid.Column="1" 
+                                               Text="metros" 
+                                               Foreground="#666666"
+                                               FontSize="9"
+                                               HorizontalAlignment="Right"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Rectangle Height="1" Fill="#444444" Margin="0,0,0,10"/>
+
+                        <!-- Calidad -->
+                        <TextBlock Text="📊 CALIDAD DEL ENLACE" 
+                                   FontSize="11" FontWeight="Bold" 
+                                   Foreground="White"
+                                   Margin="0,0,0,5"/>
+                        
+                        <Border Background="#3D3D3D" 
+                                CornerRadius="6" 
+                                Padding="8"
+                                Margin="0,5,0,10">
+                            <StackPanel>
+                                <TextBlock x:Name="lblCalidad" Text="Esperando datos..." 
+                                           Foreground="White" FontSize="11"
+                                           Margin="0,2,0,8"/>
+                                <TextBlock x:Name="lblClearance" Text="📊 Relación clearance/Fresnel: --" 
+                                           Foreground="White" FontSize="11"
+                                           Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Recomendación -->
+                        <TextBlock Text="💡 RECOMENDACIÓN" 
+                                   FontSize="11" FontWeight="Bold" 
+                                   Foreground="White"
+                                   Margin="0,5,0,5"/>
+                        
+                        <Border Background="#3D3D3D" 
+                                CornerRadius="6" 
+                                Padding="10"
+                                Margin="0,5,0,0">
+                            <TextBlock x:Name="lblRecomendacion" 
+                                       Text="Ingrese los datos del enlace y presione CALCULAR"
+                                       Foreground="#AAAAAA" 
+                                       FontSize="10"
+                                       TextWrapping="Wrap"
+                                       TextAlignment="Center"/>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <!-- Panel Gráfico -->
+            <Border Grid.Column="2" 
+                    Background="#1A1A1A" 
+                    CornerRadius="8"
+                    Padding="8"
+                    Margin="8,0,0,0">
+                <DockPanel>
+                    <TextBlock Text="🎨 ZONA DE FRESNEL - VISUALIZACIÓN" 
+                               FontSize="13" FontWeight="Bold" 
+                               Foreground="#4FC3F7"
+                               DockPanel.Dock="Top"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,8"/>
+                    
+                    <Canvas x:Name="canvasGrafico" 
+                            Background="#2B2B2B"
+                            ClipToBounds="True"/>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </DockPanel>
+</Window>
