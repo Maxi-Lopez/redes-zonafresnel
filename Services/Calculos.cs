@@ -9,11 +9,6 @@ namespace zonaFresnelC.Services
         /// <summary>
         /// Calcula el radio de la primera zona de Fresnel en un punto específico
         /// </summary>
-        /// <param name="d1">Distancia desde antena A al punto (km)</param>
-        /// <param name="d2">Distancia desde el punto a antena B (km)</param>
-        /// <param name="fGhz">Frecuencia en GHz</param>
-        /// <param name="dTotal">Distancia total del enlace (km)</param>
-        /// <returns>Radio en metros</returns>
         public static double CalcularRadioFresnel(double d1, double d2, double fGhz, double dTotal)
         {
             if (fGhz <= 0 || dTotal <= 0 || d1 <= 0 || d2 <= 0)
@@ -94,24 +89,31 @@ namespace zonaFresnelC.Services
             // Clearance (espacio libre)
             double clearance = alturaLineaVista - datos.AlturaObstaculo;
 
-            // Calcular porcentaje de obstrucción
+            // ============================================
+            // CÁLCULO CORREGIDO - USANDO 60% COMO REFERENCIA
+            // ============================================
             double porcentajeObstruido = 0;
             double porcentajeLibre = 0;
 
-            if (radioFresnel > 0)
+            if (radioFresnel60 > 0)  // Usar el 60% como referencia
             {
-                if (clearance >= 0)
+                if (clearance >= radioFresnel60)
                 {
-                    // El obstáculo está debajo de la línea de vista
-                    double obstruccion = Math.Max(0, radioFresnel - clearance);
-                    porcentajeObstruido = (obstruccion / (2 * radioFresnel)) * 100;
+                    // El clearance supera el 60% - zona aceptable
+                    porcentajeObstruido = 0;
+                }
+                else if (clearance <= 0)
+                {
+                    // El obstáculo está en o por encima de la línea de vista
+                    porcentajeObstruido = 100;
                 }
                 else
                 {
-                    // El obstáculo está por encima de la línea de vista
-                    porcentajeObstruido = 100;
+                    // Cálculo basado en el 60%: (radio60 - clearance) / radio60 * 100
+                    porcentajeObstruido = ((radioFresnel60 - clearance) / radioFresnel60) * 100;
                 }
-
+                
+                // Limitar y redondear
                 porcentajeObstruido = Math.Min(100, Math.Max(0, porcentajeObstruido));
                 porcentajeLibre = 100 - porcentajeObstruido;
             }
@@ -122,10 +124,10 @@ namespace zonaFresnelC.Services
             }
 
             // Determinar estado
-            if (porcentajeObstruido == 0)
+            if (porcentajeObstruido < 0.01)  // Tolerancia por punto flotante
             {
-                resultado.Estado = "✅ ENLACE LIBRE";
-                resultado.Color = "Green";
+                resultado.Estado = "✅ ENLACE LIBRE (60%)";
+                resultado.Color = "#07ff07";
             }
             else if (porcentajeObstruido < 40)
             {
@@ -138,31 +140,33 @@ namespace zonaFresnelC.Services
                 resultado.Color = "#F44336";
             }
 
-            // Generar recomendación
+            // ============================================
+            // RECOMENDACIONES MEJORADAS
+            // ============================================
             string recomendacion = "";
-            if (porcentajeObstruido == 0)
+            if (porcentajeObstruido < 0.01)
             {
-                recomendacion = "🌟 Excelente! La zona de Fresnel está completamente despejada.";
+                recomendacion = "🌟 Excelente! La zona de Fresnel al 60% está completamente despejada.";
             }
             else if (porcentajeObstruido < 20)
             {
-                recomendacion = "✅ Muy buena. Pérdidas mínimas por obstrucción.";
+                recomendacion = "✅ Muy buena. El clearance supera el 60% de Fresnel con holgura.";
             }
             else if (porcentajeObstruido < 40)
             {
-                recomendacion = "✅ Aceptable. El enlace debería funcionar correctamente.";
+                recomendacion = "✅ Aceptable. El enlace cumple con el criterio del 60%.";
             }
             else if (porcentajeObstruido < 60)
             {
-                recomendacion = "⚠️ Regular. Considere aumentar la altura de las antenas.";
+                recomendacion = "⚠️ Regular. El clearance está por debajo del 60%.\n• Aumentar altura de antenas\n• Reducir obstáculo\n• Relocalizar";
             }
             else if (porcentajeObstruido < 80)
             {
-                recomendacion = "❌ Mala. No recomendado para enlaces críticos.";
+                recomendacion = "❌ Mala. No recomendado para enlaces críticos.\n• Aumentar altura significativamente\n• Usar repetidor\n• Buscar trayectoria alternativa";
             }
             else
             {
-                recomendacion = "🚫 Muy mala. El enlace no es viable. Aumente altura de antenas o use frecuencia más alta.";
+                recomendacion = "🚫 Muy mala. Enlace inviable.\n• Reubicar completamente\n• Usar repetidor activo\n• Considerar enlace alternativo";
             }
 
             // Asignar resultados

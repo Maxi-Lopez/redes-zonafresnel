@@ -52,21 +52,44 @@ namespace zonaFresnelC
                     Mostrar60 = chkMostrar60.IsChecked ?? true
                 };
 
+                // ============================================
+                // VALIDACIONES COMPLETAS
+                // ============================================
                 if (datos.AlturaA <= 0 || datos.AlturaB <= 0)
                     throw new Exception("Las alturas de las antenas deben ser mayores a cero");
+                
                 if (datos.DistanciaTotal <= 0)
                     throw new Exception("La distancia total debe ser mayor a cero");
+                
                 if (datos.Frecuencia <= 0)
                     throw new Exception("La frecuencia debe ser mayor a cero");
+                
+                if (datos.AlturaObstaculo < 0)
+                    throw new Exception("La altura del obstáculo no puede ser negativa");
+                
                 if (datos.DistanciaObstaculo < 0 || datos.DistanciaObstaculo > datos.DistanciaTotal)
-                    throw new Exception("Distancia del obstáculo inválida");
+                    throw new Exception($"La distancia del obstáculo debe estar dentro del enlace (0 - {datos.DistanciaTotal} km)");
 
+                // Advertencias (no bloquean)
+                if (datos.Frecuencia < 300)
+                {
+                    // Mostrar advertencia de frecuencia baja
+                }
+                
+                if (datos.DistanciaTotal > 100)
+                {
+                    // Mostrar advertencia de distancia grande
+                }
+
+                // Calcular
                 var resultado = Calculos.AnalizarEnlace(datos);
                 var puntos = Calculos.CalcularPuntosFresnel(datos);
 
+                // Actualizar UI
                 ActualizarResultados(resultado);
                 DibujarGrafico(puntos, datos);
 
+                // Actualizar estado
                 var lblEstado = this.FindControl<TextBlock>("lblEstado");
                 var lblIndicador = this.FindControl<TextBlock>("lblIndicador");
                 var progressBar = this.FindControl<ProgressBar>("progressBar");
@@ -695,7 +718,7 @@ namespace zonaFresnelC
 
         private string ObtenerCalidad(ResultadoAnalisis resultado)
         {
-            if (resultado.PorcentajeObstruido == 0)
+            if (resultado.PorcentajeObstruido < 0.01)
                 return "🌟 EXCELENTE - Enlace óptimo";
             if (resultado.PorcentajeObstruido < 20)
                 return "✅ MUY BUENA - Pérdidas mínimas";
